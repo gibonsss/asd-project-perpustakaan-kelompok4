@@ -60,3 +60,43 @@ def cetak_tabel_riwayat(riwayat_linked_list):
           f"PINJAM {ringkasan['PINJAM']} | "
           f"KEMBALI {ringkasan['KEMBALI']} | "
           f"HAPUS {ringkasan['HAPUS']} | Total {total}")
+    
+def cetak_tabel_riwayat_terbaru(riwayat_linked_list, n):
+    """Mencetak n riwayat PALING BARU (terbaru di baris paling atas).
+
+    Berbeda dari cetak_tabel_riwayat() yang jalan maju dari head,
+    fungsi ini jalan MUNDUR mulai dari tail lewat node.prev, dan
+    berhenti setelah n baris atau setelah mencapai head.
+    """
+    judul_kolom = ["No", "Waktu", "Aksi", "Kode", "Judul Buku", "Lama", "Baru"]
+    lebar = [4, 19, 8, 8, 22, 10, 10]
+
+    def baris(isi):
+        sel = [f"{_potong(t, w):<{w}}" for t, w in zip(isi, lebar)]
+        return "| " + " | ".join(sel) + " |"
+
+    garis = "+" + "+".join("-" * (w + 2) for w in lebar) + "+"
+
+    print(garis)
+    print(baris(judul_kolom))
+    print(garis)
+
+    ringkasan = {"TAMBAH": 0, "PINJAM": 0, "KEMBALI": 0, "HAPUS": 0}
+    ditampilkan = 0
+    current = riwayat_linked_list.tail       # mulai dari BELAKANG
+    while current is not None and ditampilkan < n:
+        r = current.data
+        print(baris([r["no_urut"], r["waktu"], r["aksi"], r["kode_buku"],
+                     r["judul"], r["nilai_lama"], r["nilai_baru"]]))
+        if r["aksi"] in ringkasan:
+            ringkasan[r["aksi"]] += 1
+        ditampilkan += 1
+        current = current.prev                # jalan MUNDUR
+    print(garis)
+
+    print(f"Menampilkan {ditampilkan} riwayat terbaru dari total "
+          f"{riwayat_linked_list.panjang()} riwayat.")
+    print(f"Ringkasan: TAMBAH {ringkasan['TAMBAH']} | "
+          f"PINJAM {ringkasan['PINJAM']} | "
+          f"KEMBALI {ringkasan['KEMBALI']} | "
+          f"HAPUS {ringkasan['HAPUS']} | Total {ditampilkan}")

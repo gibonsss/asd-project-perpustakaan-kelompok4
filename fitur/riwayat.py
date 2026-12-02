@@ -1,7 +1,7 @@
 
 """Fitur untuk menampilkan riwayat transaksi perpustakaan."""
 from data.riwayat import daftar_riwayat, RiwayatLinkedList
-from utils.tampilan_tabel import cetak_tabel_riwayat
+from utils.tampilan_tabel import cetak_tabel_riwayat, cetak_tabel_riwayat_terbaru
 
 
 def tampil_riwayat():
@@ -37,3 +37,19 @@ def tampil_riwayat_per_kode():
         return
 
     cetak_tabel_riwayat(hasil)
+def tampil_riwayat_terbaru():
+    """Menampilkan N riwayat paling baru (R4), ditelusuri MUNDUR dari tail."""
+    print("=== RIWAYAT TERBARU ===")
+
+    if daftar_riwayat.is_empty():
+        print("Belum ada riwayat.")
+        return
+
+    while True:
+        teks_n = input("Tampilkan berapa riwayat terbaru? ").strip()
+        if teks_n.isdigit() and int(teks_n) > 0:
+            n = int(teks_n)
+            break
+        print("Error: masukkan bilangan bulat positif.")
+
+    cetak_tabel_riwayat_terbaru(daftar_riwayat, n)

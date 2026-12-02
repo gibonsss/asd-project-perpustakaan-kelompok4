@@ -5,6 +5,7 @@ class Node:
 
     def __init__(self, data):
         self.data = data
+        self.prev = None   # BARU (Minggu 2): dipakai untuk jalan mundur
         self.next = None
 
 
@@ -13,25 +14,28 @@ class RiwayatLinkedList:
 
     def __init__(self):
         self.head = None
+        self.tail = None   # BARU (Minggu 2)
 
     def is_empty(self):
         """True jika belum ada catatan sama sekali."""
         return self.head is None
 
     def insert_akhir(self, data):
-        """Menambahkan data sebagai node baru di akhir list. O(n)."""
+        """Menambahkan data sebagai node baru di akhir list. O(1)."""
         node_baru = Node(data)
 
-        # List kosong: node baru langsung menjadi head
+        # List kosong: node baru langsung menjadi head sekaligus tail
         if self.is_empty():
             self.head = node_baru
+            self.tail = node_baru
             return
 
-        # Jalan ke node terakhir (pakai current, jangan menggeser head)
-        current = self.head
-        while current.next is not None:
-            current = current.next
-        current.next = node_baru
+        # Dulu (Singly): harus jalan sampai node terakhir dulu (O(n)).
+        # Sekarang (Doubly): tail sudah menunjuk node terakhir, jadi
+        # tinggal sambungkan langsung (O(1)).
+        node_baru.prev = self.tail
+        self.tail.next = node_baru
+        self.tail = node_baru
 
     def panjang(self):
         """Mengembalikan jumlah catatan di dalam list. O(n)."""

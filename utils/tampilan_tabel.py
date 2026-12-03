@@ -45,14 +45,16 @@ def cetak_tabel_riwayat(riwayat_linked_list):
     print(garis)
 
     ringkasan = {"TAMBAH": 0, "PINJAM": 0, "KEMBALI": 0, "HAPUS": 0}
-    current = riwayat_linked_list.head
+    no_tampil = 1
+    current = riwayat_linked_list.tail
     while current is not None:
         r = current.data
-        print(baris([r["no_urut"], r["waktu"], r["aksi"], r["kode_buku"],
+        print(baris([no_tampil, r["waktu"], r["aksi"], r["kode_buku"],
                      r["judul"], r["nilai_lama"], r["nilai_baru"]]))
         if r["aksi"] in ringkasan:
             ringkasan[r["aksi"]] += 1
-        current = current.next
+        no_tampil += 1
+        current = current.prev
     print(garis)
 
     total = sum(ringkasan.values())
@@ -86,7 +88,8 @@ def cetak_tabel_riwayat_terbaru(riwayat_linked_list, n):
     current = riwayat_linked_list.tail       # mulai dari BELAKANG
     while current is not None and ditampilkan < n:
         r = current.data
-        print(baris([r["no_urut"], r["waktu"], r["aksi"], r["kode_buku"],
+        no_tampil = ditampilkan + 1
+        print(baris([no_tampil, r["waktu"], r["aksi"], r["kode_buku"],
                      r["judul"], r["nilai_lama"], r["nilai_baru"]]))
         if r["aksi"] in ringkasan:
             ringkasan[r["aksi"]] += 1

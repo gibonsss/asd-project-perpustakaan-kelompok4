@@ -51,7 +51,7 @@ class RiwayatLinkedList:
 daftar_riwayat = RiwayatLinkedList()
 
 
-def catat_riwayat(aksi, kode_buku, judul, nilai_lama, nilai_baru):
+def catat_riwayat(aksi, kode_buku, judul, nilai_lama, nilai_baru, aksi_dibatalkan=False):
     """Menyimpan satu catatan riwayat ke akhir daftar_riwayat.
 
     aksi        : jenis perubahan: "TAMBAH", "PINJAM", "KEMBALI", atau "HAPUS"
@@ -68,6 +68,7 @@ def catat_riwayat(aksi, kode_buku, judul, nilai_lama, nilai_baru):
         "judul": judul,
         "nilai_lama": nilai_lama,
         "nilai_baru": nilai_baru,
+        "aksi_dibatalkan": aksi_dibatalkan,
     }
     daftar_riwayat.insert_akhir(catatan)
 

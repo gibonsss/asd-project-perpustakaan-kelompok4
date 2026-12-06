@@ -2,7 +2,7 @@ from data.koleksi import cari_by_kode
 from utils.validasi import input_tidak_kosong, konfirmasi
 from utils.tampilan_tabel import cetak_tabel
 from data.riwayat import catat_riwayat
-
+from data.undo import rekam_undo
 
 def update_status():
     """Mengubah status buku secara otomatis (toggle) setelah konfirmasi."""

@@ -24,10 +24,15 @@ def hapus_buku():
         return
 
     if konfirmasi("Yakin ingin menghapus buku ini?"):
+        posisi = koleksi_buku.index(buku)          # ← baris baru: catat posisi SEBELUM dihapus
+        buku_pulih = buku.copy()                    # ← baris baru: salinan lengkap untuk Undo
         koleksi_buku.remove(buku)
-        catat_riwayat("HAPUS", buku["kode_buku"], buku["judul"],   # DIPERBAIKI
-                      buku["status"], None)                        # DIPERBAIKI
+        catat_riwayat("HAPUS", buku["kode_buku"], buku["judul"],
+                  buku["status"], None)
+        rekam_undo("HAPUS", buku["kode_buku"],       # ← baris baru: rekam ke stack undo
+               data_pulih=buku_pulih, posisi=posisi)
         print(f"Buku '{buku['judul']}' dengan kode {buku['kode_buku']} "
-              "berhasil dihapus dari koleksi.")
+          "berhasil dihapus dari koleksi.")
+    
     else:
         print("Penghapusan dibatalkan.")

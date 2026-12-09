@@ -15,13 +15,21 @@ PESAN_STACK_KOSONG = "Tidak ada aksi yang bisa dibatalkan."
 PESAN_BUKU_TIDAK_ADA = "Error: buku dengan kode '{kode}' tidak ditemukan, aksi {aksi} tidak bisa dibatalkan."
 PESAN_BELUM_DIDUKUNG = "Aksi {aksi} belum bisa dibatalkan."
 PESAN_BERHASIL = {
-    "TAMBAH": "Undo berhasil: penambahan buku '{judul}' dengan kode {kode} dibatalkan. "
-              "Buku dihapus dari koleksi.",
+    "TAMBAH": "Undo berhasil: penambahan buku '{judul}' dibatalkan.",
     "PINJAM": "Undo berhasil: peminjaman buku '{judul}' dibatalkan. "
-              "Status dikembalikan: {lama} menjadi {baru}.",
+              "Status dikembalikan dari {lama} menjadi {baru}.",
     "KEMBALI": "Undo berhasil: pengembalian buku '{judul}' dibatalkan. "
-               "Status dikembalikan: {lama} menjadi {baru}.",
+               "Status dikembalikan dari {lama} menjadi {baru}.",
+    "HAPUS": "Undo berhasil: buku '{judul}' dikembalikan ke koleksi.",
 }
+
+def _batalkan_tambah(entri, buku):
+    """Membatalkan TAMBAH: buku yang tadi ditambahkan dikeluarkan lagi dari koleksi."""
+    ringkasan = f"{buku['genre']}; {buku['tahun_terbit']}"   # ← ganti: ringkasan, bukan status
+    koleksi_buku.remove(buku)
+    catat_riwayat("UNDO", buku["kode_buku"], buku["judul"],
+                  ringkasan, "-", aksi_dibatalkan="TAMBAH")   # ← nilai_lama=ringkasan, nilai_baru="-"
+    return ringkasan, "-"
 
 
 def _batalkan_tambah(entri, buku):
@@ -71,6 +79,13 @@ def undo():
     if buku is None:                              # buku sudah tidak ada di koleksi
         print(PESAN_BUKU_TIDAK_ADA.format(kode=entri["kode_buku"], aksi=aksi))
         return False
+    
+    else:
+        buku = cari_by_kode(entri["kode_buku"])
+        if buku is None:                          # buku sudah tidak ada di koleksi
+            stack_undo.push(entri)                 # ← baris baru: jangan hilangkan data
+            print(PESAN_BUKU_TIDAK_ADA.format(kode=entri["kode_buku"], aksi=aksi))
+            return False
 
     judul, kode = buku["judul"], buku["kode_buku"]
     lama, baru = pembatal(entri, buku)

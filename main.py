@@ -9,6 +9,7 @@ from fitur.status import update_status
 from fitur.filter_genre import filter_genre
 from fitur.hapus_buku import hapus_buku
 from fitur.riwayat import tampil_riwayat, tampil_riwayat_per_kode, tampil_riwayat_terbaru
+from fitur.undo import undo, lihat_aksi_terakhir
 
 MENU = {
     "1": ("Tambah buku baru", tambah_buku),
@@ -19,7 +20,9 @@ MENU = {
     "6": ("Hapus buku", hapus_buku),
     "7": ("Tampilkan riwayat", tampil_riwayat),
     "8": ("Riwayat per kode buku", tampil_riwayat_per_kode),
-    "9": ("Riwayat terbaru (N)", tampil_riwayat_terbaru),   # ← baris baru
+    "9": ("Riwayat terbaru (N)", tampil_riwayat_terbaru),   
+    "10": ("Undo aksi terakhir", undo),
+    "11": ("Lihat aksi terakhir", lihat_aksi_terakhir),
 }
 
 
@@ -41,7 +44,7 @@ def main():
             print()
             MENU[pilihan][1]()
         else:
-            print("Pilihan tidak valid. Masukkan angka 0 sampai 9.")
+            print("Pilihan tidak valid. Masukkan angka 0 sampai 11.")
         input("\nTekan Enter untuk kembali ke menu...")
 
 

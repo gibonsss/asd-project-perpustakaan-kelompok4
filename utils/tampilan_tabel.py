@@ -27,10 +27,21 @@ def cetak_tabel(daftar_buku):
               f"{b['tahun_terbit']:<7}{status}")
     print(garis)
 
+# Lebar kolom tabel riwayat: Aksi dilebarkan agar "UNDO (KEMBALI)" muat,
+# Lama/Baru dilebarkan agar ringkasan buku ("Fiksi Ilmiah; 1965") muat.
+LEBAR_RIWAYAT = [4, 19, 14, 8, 22, 18, 18]
+
+
+def _label_aksi(r):
+    """Label kolom Aksi: 'UNDO (PINJAM)' untuk catatan UNDO, selain itu aksi biasa."""
+    if r["aksi"] == "UNDO" and r.get("aksi_dibatalkan") not in (None, False, "-", ""):
+        return f"UNDO ({r['aksi_dibatalkan']})"
+    return r["aksi"]
+
 def cetak_tabel_riwayat(riwayat_linked_list):
     """Mencetak tabel riwayat dengan garis pemisah antar kolom."""
     judul_kolom = ["No", "Waktu", "Aksi", "Kode", "Judul Buku", "Lama", "Baru"]
-    lebar = [4, 19, 8, 8, 22, 10, 10]   # lebar isi tiap kolom
+    lebar = LEBAR_RIWAYAT  # lebar isi tiap kolom
 
     def baris(isi):
         """Menyusun satu baris: setiap sel dipotong, diratakan kiri, dipisah '|'."""
@@ -49,7 +60,7 @@ def cetak_tabel_riwayat(riwayat_linked_list):
     current = riwayat_linked_list.tail
     while current is not None:
         r = current.data
-        print(baris([no_tampil, r["waktu"], r["aksi"], r["kode_buku"],
+        print(baris([no_tampil, r["waktu"], _label_aksi(r), r["kode_buku"],
                      r["judul"], r["nilai_lama"], r["nilai_baru"]]))
         if r["aksi"] in ringkasan:
             ringkasan[r["aksi"]] += 1
@@ -72,7 +83,7 @@ def cetak_tabel_riwayat_terbaru(riwayat_linked_list, n):
     berhenti setelah n baris atau setelah mencapai head.
     """
     judul_kolom = ["No", "Waktu", "Aksi", "Kode", "Judul Buku", "Lama", "Baru"]
-    lebar = [4, 19, 8, 8, 22, 10, 10]
+    lebar = LEBAR_RIWAYAT  
 
     def baris(isi):
         sel = [f"{_potong(t, w):<{w}}" for t, w in zip(isi, lebar)]
@@ -90,7 +101,7 @@ def cetak_tabel_riwayat_terbaru(riwayat_linked_list, n):
     while current is not None and ditampilkan < n:
         r = current.data
         no_tampil = ditampilkan + 1
-        print(baris([no_tampil, r["waktu"], r["aksi"], r["kode_buku"],
+        print(baris([no_tampil, r["waktu"], _label_aksi(r), r["kode_buku"],
                      r["judul"], r["nilai_lama"], r["nilai_baru"]]))
         if r["aksi"] in ringkasan:
             ringkasan[r["aksi"]] += 1

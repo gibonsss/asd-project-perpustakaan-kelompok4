@@ -36,7 +36,7 @@ def tambah_buku():
     genre = input_tidak_kosong("Genre")
     tahun = input_tahun()
 
-    tambah_data_buku(kode, judul, pengarang, genre, tahun)          # BAGIAN 1: ubah data
-    catat_riwayat("TAMBAH", kode, judul, None, "Tersedia")          # BAGIAN 2: catat riwayat
-    rekam_undo("TAMBAH", kode)                                      # BAGIAN 3: rekam undo
+    tambah_data_buku(kode, judul, pengarang, genre, tahun)          
+    catat_riwayat("TAMBAH", kode, judul, None, "Tersedia")          
+    rekam_undo("TAMBAH", kode, data_pulih="-")                                     
     print(f"Buku '{judul}' dengan kode {kode} berhasil ditambahkan ke koleksi.")

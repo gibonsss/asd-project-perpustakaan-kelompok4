@@ -34,7 +34,7 @@ def update_status():
         jenis = "PINJAM" if baru == "Dipinjam" else "KEMBALI"
         ubah_status_buku(buku, baru)                                          # BAGIAN 1: ubah data
         catat_riwayat(jenis, buku["kode_buku"], buku["judul"], lama, baru)    # BAGIAN 2: catat riwayat
-        rekam_undo(jenis, buku["kode_buku"], data_pulih={"status": lama})     # BAGIAN 3: rekam undo
+        rekam_undo(jenis, buku["kode_buku"], data_pulih=lama)   # BAGIAN 3: rekam undo
         print(f"Buku '{buku['judul']}' berhasil {aksi}. "
               f"Status diubah: {lama} menjadi {baru}.")
     else:

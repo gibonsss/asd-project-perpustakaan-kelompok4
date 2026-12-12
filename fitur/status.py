@@ -3,6 +3,7 @@ from utils.validasi import input_tidak_kosong, konfirmasi
 from utils.tampilan_tabel import cetak_tabel
 from data.riwayat import catat_riwayat
 from data.undo import rekam_undo
+from data.antrean import jumlah_pemesan, bisa_dipinjam_langsung
 
 
 def ubah_status_buku(buku, status_baru):
@@ -29,6 +30,16 @@ def update_status():
     lama = buku["status"]
     baru = "Dipinjam" if lama == "Tersedia" else "Tersedia"
     aksi = "dipinjam" if baru == "Dipinjam" else "dikembalikan"
+
+    kode_asli = buku["kode_buku"]          # pakai kode dari data, bukan ketikan pengguna
+    pemesan = jumlah_pemesan(kode_asli)
+    if baru == "Dipinjam" and not bisa_dipinjam_langsung(kode_asli):
+        print(f"Error: buku '{buku['judul']}' memiliki {pemesan} pemesan dalam antrean "
+              "dan tidak dapat dipinjam langsung. Layani pemesan terlebih dahulu.")
+        return
+    if baru == "Tersedia" and pemesan > 0:
+        print(f"Info: buku '{buku['judul']}' memiliki {pemesan} pemesan dalam antrean. "
+              "Setelah dikembalikan, buku dapat diberikan kepada pemesan.")
 
     if konfirmasi(f"Ubah status dari {lama} menjadi {baru}?"):
         jenis = "PINJAM" if baru == "Dipinjam" else "KEMBALI"

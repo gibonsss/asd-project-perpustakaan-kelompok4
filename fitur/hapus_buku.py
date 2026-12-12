@@ -4,6 +4,7 @@ from utils.validasi import input_tidak_kosong, konfirmasi
 from utils.tampilan_tabel import cetak_tabel
 from data.riwayat import catat_riwayat
 from data.undo import rekam_undo
+from data.antrean import jumlah_pemesan
 
 def hapus_data_buku(buku):
     """BAGIAN 1: HANYA mengubah data. Mengeluarkan buku dari koleksi."""
@@ -29,6 +30,12 @@ def hapus_buku():
     if buku["status"] == "Dipinjam":
         print(f"Error: buku '{buku['judul']}' sedang dipinjam dan tidak dapat dihapus. "
               "Kembalikan buku terlebih dahulu.")
+        return
+
+    pemesan = jumlah_pemesan(buku["kode_buku"])
+    if pemesan > 0:
+        print(f"Error: buku '{buku['judul']}' masih memiliki {pemesan} pemesan dalam antrean "
+              "dan tidak dapat dihapus. Layani atau selesaikan antrean terlebih dahulu.")
         return
 
     if konfirmasi("Yakin ingin menghapus buku ini?"):

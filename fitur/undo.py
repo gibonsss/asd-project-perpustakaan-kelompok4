@@ -127,3 +127,9 @@ def lihat_aksi_terakhir():
 
     print(f"Aksi yang bisa dibatalkan: {stack_undo.size()}")
     print(f"Aksi terakhir: {_deskripsi_entri(stack_undo.peek())}")
+
+
+    def clear(self):
+        """Mengosongkan seluruh isi stack."""
+        while not self.is_empty():
+            self.pop()

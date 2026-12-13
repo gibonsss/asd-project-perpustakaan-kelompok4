@@ -12,6 +12,7 @@ from fitur.riwayat import tampil_riwayat, tampil_riwayat_per_kode, tampil_riwaya
 from fitur.undo import undo, lihat_aksi_terakhir
 from fitur.pemesanan import pesan_buku
 from fitur.layani_pemesan import layani_pemesan
+from fitur.lihat_antrian import lihat_antrean
 
 MENU = {
     "1": ("Tambah buku baru", tambah_buku),
@@ -27,6 +28,7 @@ MENU = {
     "11": ("Lihat aksi terakhir", lihat_aksi_terakhir),
     "12": ("Pesan buku (masuk antrean)", pesan_buku),
     "13": ("Layani pemesan", layani_pemesan),
+    "14": ("Lihat antrean pemesanan", lihat_antrean),
 }
 
 

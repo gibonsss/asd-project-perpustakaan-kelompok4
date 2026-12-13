@@ -17,6 +17,7 @@ def pesan_buku():
     if buku is None:
         print(f"Error: buku dengan kode '{kode}' tidak ditemukan dalam koleksi.")
         return
+    kode = buku["kode_buku"]
 
     nama = input_tidak_kosong("Nama pemesan")
 

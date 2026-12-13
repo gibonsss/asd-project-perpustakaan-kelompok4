@@ -33,13 +33,11 @@ def update_status():
 
     kode_asli = buku["kode_buku"]          # pakai kode dari data, bukan ketikan pengguna
     pemesan = jumlah_pemesan(kode_asli)
+
     if baru == "Dipinjam" and not bisa_dipinjam_langsung(kode_asli):
-        print(f"Error: buku '{buku['judul']}' memiliki {pemesan} pemesan dalam antrean "
-              "dan tidak dapat dipinjam langsung. Layani pemesan terlebih dahulu.")
+        print(f"Buku '{buku['judul']}' tidak dapat dipinjam langsung karena memiliki "
+          f"{pemesan} pemesan di antrean. Gunakan menu Layani pemesan.")
         return
-    if baru == "Tersedia" and pemesan > 0:
-        print(f"Info: buku '{buku['judul']}' memiliki {pemesan} pemesan dalam antrean. "
-              "Setelah dikembalikan, buku dapat diberikan kepada pemesan.")
 
     if konfirmasi(f"Ubah status dari {lama} menjadi {baru}?"):
         jenis = "PINJAM" if baru == "Dipinjam" else "KEMBALI"
@@ -48,5 +46,10 @@ def update_status():
         rekam_undo(jenis, buku["kode_buku"], data_pulih=lama)   # BAGIAN 3: rekam undo
         print(f"Buku '{buku['judul']}' berhasil {aksi}. "
               f"Status diubah: {lama} menjadi {baru}.")
+
+        if baru == "Tersedia" and pemesan > 0:
+             print(f"Buku '{buku['judul']}' memiliki {pemesan} pemesan di antrean. "
+              "Gunakan menu Layani pemesan.")
+        
     else:
         print("Perubahan status dibatalkan.")

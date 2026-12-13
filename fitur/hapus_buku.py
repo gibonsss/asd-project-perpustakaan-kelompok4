@@ -34,8 +34,8 @@ def hapus_buku():
 
     pemesan = jumlah_pemesan(buku["kode_buku"])
     if pemesan > 0:
-        print(f"Error: buku '{buku['judul']}' masih memiliki {pemesan} pemesan dalam antrean "
-              "dan tidak dapat dihapus. Layani atau selesaikan antrean terlebih dahulu.")
+        print(f"Buku '{buku['judul']}' tidak dapat dihapus karena masih memiliki "
+             f"{pemesan} pemesan di antrean. Layani atau keluarkan pemesan terlebih dahulu.")
         return
 
     if konfirmasi("Yakin ingin menghapus buku ini?"):

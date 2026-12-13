@@ -26,6 +26,9 @@ class Stack:
         """Mengembalikan jumlah elemen di dalam stack."""
         return len(self._isi)
 
+    def clear(self):
+        """Mengosongkan seluruh isi stack (dipakai Q3 dan Q4 pilihan y)."""
+        self._isi.clear()
 
 # Stack bersama untuk menyimpan riwayat aksi undo
 stack_undo = Stack()

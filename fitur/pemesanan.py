@@ -14,19 +14,17 @@ def pesan_buku():
 
     kode = input_tidak_kosong("Masukkan kode buku")
     buku = cari_by_kode(kode)
-    if buku["status"] == "Tersedia" and bisa_dipinjam_langsung(kode):
-        print(f"Buku '{buku['judul']}' tersedia dan tidak ada antrean. "
-              "Gunakan menu Update status untuk meminjam.")
+    if buku is None:
+        print(f"Buku dengan kode '{kode}' tidak ditemukan dalam koleksi.")
         return
     kode = buku["kode_buku"]
 
     nama = input_tidak_kosong("Nama pemesan")
 
     if buku["status"] == "Tersedia" and bisa_dipinjam_langsung(kode):
-        print(f"Buku '{buku['judul']}' tersedia dan bisa dipinjam langsung, "
-              "tidak perlu memesan.")
+        print(f"Buku '{buku['judul']}' tersedia dan tidak ada antrean. "
+              "Gunakan menu Update status untuk meminjam.")
         return
-
     if kode not in antrean_buku:
         antrean_buku[kode] = Queue()
 

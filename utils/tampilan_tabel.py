@@ -55,7 +55,7 @@ def cetak_tabel_riwayat(riwayat_linked_list):
     print(baris(judul_kolom))
     print(garis)
 
-    ringkasan = {"TAMBAH": 0, "PINJAM": 0, "KEMBALI": 0, "HAPUS": 0, "UNDO": 0}
+    ringkasan = {"TAMBAH": 0, "PINJAM": 0, "KEMBALI": 0, "HAPUS": 0, "UNDO": 0, "PINJAM_ANTREAN": 0}
     no_tampil = 1
     current = riwayat_linked_list.tail
     while current is not None:
@@ -73,7 +73,8 @@ def cetak_tabel_riwayat(riwayat_linked_list):
       f"PINJAM {ringkasan['PINJAM']} | "
       f"KEMBALI {ringkasan['KEMBALI']} | "
       f"HAPUS {ringkasan['HAPUS']} | "
-      f"UNDO {ringkasan['UNDO']} | Total {total}")   # ← tambahan "UNDO {...} |"
+      f"UNDO {ringkasan['UNDO']} | "
+      f"PINJAM_ANTREAN {ringkasan['PINJAM_ANTREAN']} | Total {total}")
     
 def cetak_tabel_riwayat_terbaru(riwayat_linked_list, n):
     """Mencetak n riwayat PALING BARU (terbaru di baris paling atas).
@@ -95,7 +96,7 @@ def cetak_tabel_riwayat_terbaru(riwayat_linked_list, n):
     print(baris(judul_kolom))
     print(garis)
 
-    ringkasan = {"TAMBAH": 0, "PINJAM": 0, "KEMBALI": 0, "HAPUS": 0, "UNDO": 0}
+    ringkasan = {"TAMBAH": 0, "PINJAM": 0, "KEMBALI": 0, "HAPUS": 0, "UNDO": 0, "PINJAM_ANTREAN": 0}
     ditampilkan = 0
     current = riwayat_linked_list.tail       # mulai dari BELAKANG
     while current is not None and ditampilkan < n:
@@ -115,4 +116,5 @@ def cetak_tabel_riwayat_terbaru(riwayat_linked_list, n):
       f"PINJAM {ringkasan['PINJAM']} | "
       f"KEMBALI {ringkasan['KEMBALI']} | "
       f"HAPUS {ringkasan['HAPUS']} | "
-      f"UNDO {ringkasan['UNDO']} | Total {ditampilkan}")
+      f"UNDO {ringkasan['UNDO']} | "
+      f"PINJAM_ANTREAN {ringkasan['PINJAM_ANTREAN']} | Total {ditampilkan}")

@@ -1,9 +1,10 @@
+import collections
 
 class Queue:
     """Struktur data antrean dengan prinsip FIFO."""
 
     def __init__(self):
-        self.data = []
+        self.data = collections.deque()
 
     def enqueue(self, pemesan):
         """Menambahkan pemesan ke belakang antrean."""
@@ -13,7 +14,7 @@ class Queue:
         """Mengeluarkan pemesan paling depan."""
         if self.is_empty():
             return None
-        return self.data.pop(0)
+        return self.data.popleft()
 
     def front(self):
         """Melihat pemesan paling depan."""
@@ -31,8 +32,7 @@ class Queue:
 
     def to_list(self):
         """Mengembalikan isi antrean dalam bentuk list."""
-        return self.data.copy()
-
+        return list(self.data)
 
 # Dictionary untuk menyimpan antrean berdasarkan kode buku.
 # Contoh: {"BK001": Queue(), "BK002": Queue()}

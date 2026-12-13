@@ -14,8 +14,9 @@ def pesan_buku():
 
     kode = input_tidak_kosong("Masukkan kode buku")
     buku = cari_by_kode(kode)
-    if buku is None:
-        print(f"Error: buku dengan kode '{kode}' tidak ditemukan dalam koleksi.")
+    if buku["status"] == "Tersedia" and bisa_dipinjam_langsung(kode):
+        print(f"Buku '{buku['judul']}' tersedia dan tidak ada antrean. "
+              "Gunakan menu Update status untuk meminjam.")
         return
     kode = buku["kode_buku"]
 
@@ -32,12 +33,12 @@ def pesan_buku():
     _no_pesan_terakhir += 1
     antrean_buku[kode].enqueue({
         "no_pesan": _no_pesan_terakhir,
-        "nama": nama,
+        "nama_pemesan": nama,
         "kode_buku": kode,
     })
 
     stack_undo.clear()
 
-    print(f"{nama} berhasil masuk antrean buku '{buku['judul']}' "
+    print(f"Pemesan {nama} masuk antrean buku '{buku['judul']}' "
           f"(no. pesan {_no_pesan_terakhir}, "
-          f"urutan ke-{antrean_buku[kode].size()}).")
+          f"posisi {antrean_buku[kode].size()}).")

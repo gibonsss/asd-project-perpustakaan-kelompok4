@@ -1,6 +1,6 @@
 """Fitur Q3: Pesan buku (masuk antrean)."""
 from data.koleksi import cari_by_kode
-from data.antrean import antrean_buku, Queue, bisa_dipinjam_langsung   # sesuaikan lokasi antrean.py
+from data.antrean import antrean_buku, Queue, bisa_dipinjam_langsung  
 from data.undo import stack_undo
 from utils.validasi import input_tidak_kosong
 

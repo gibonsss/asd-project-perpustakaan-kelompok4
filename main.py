@@ -12,7 +12,8 @@ from fitur.riwayat import tampil_riwayat, tampil_riwayat_per_kode, tampil_riwaya
 from fitur.undo import undo, lihat_aksi_terakhir
 from fitur.pemesanan import pesan_buku
 from fitur.layani_pemesan import layani_pemesan
-from fitur.lihat_antrian import lihat_antrean
+from fitur.lihat_antrean import lihat_antrean
+from utils.validasi import bersihkan_layar
 
 MENU = {
     "1": ("Tambah buku baru", tambah_buku),
@@ -31,7 +32,6 @@ MENU = {
     "14": ("Lihat antrean pemesanan", lihat_antrean),
 }
 
-
 def tampilkan_menu():
     print("\n=== SISTEM PERPUSTAKAAN MINI ===")
     for nomor, (nama, _) in MENU.items():
@@ -41,6 +41,7 @@ def tampilkan_menu():
 
 def main():
     while True:
+        bersihkan_layar() 
         tampilkan_menu()
         pilihan = input("Pilih menu: ").strip()
         if pilihan == "0":

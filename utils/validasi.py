@@ -1,6 +1,10 @@
 """Fungsi validasi input yang dipakai bersama oleh semua fitur."""
 from datetime import datetime
+import os
 
+def bersihkan_layar():
+    """Membersihkan layar terminal, supaya output fitur sebelumnya tidak terlihat."""
+    os.system('cls' if os.name == 'nt' else 'clear')
 
 def input_tidak_kosong(label):
     """Meminta input sampai tidak kosong, lalu mengembalikan teksnya."""

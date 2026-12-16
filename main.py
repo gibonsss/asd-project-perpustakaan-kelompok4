@@ -8,6 +8,12 @@ from fitur.cari import cari_buku
 from fitur.status import update_status
 from fitur.filter_genre import filter_genre
 from fitur.hapus_buku import hapus_buku
+from fitur.riwayat import tampil_riwayat, tampil_riwayat_per_kode, tampil_riwayat_terbaru
+from fitur.undo import undo, lihat_aksi_terakhir
+from fitur.pemesanan import pesan_buku
+from fitur.layani_pemesan import layani_pemesan
+from fitur.lihat_antrean import lihat_antrean
+from utils.validasi import bersihkan_layar
 
 MENU = {
     "1": ("Tambah buku baru", tambah_buku),
@@ -16,8 +22,15 @@ MENU = {
     "4": ("Update status buku", update_status),
     "5": ("Filter buku berdasarkan genre", filter_genre),
     "6": ("Hapus buku", hapus_buku),
+    "7": ("Tampilkan riwayat", tampil_riwayat),
+    "8": ("Riwayat per kode buku", tampil_riwayat_per_kode),
+    "9": ("Riwayat terbaru ", tampil_riwayat_terbaru),   
+    "10": ("Undo aksi terakhir", undo),
+    "11": ("Lihat aksi terakhir", lihat_aksi_terakhir),
+    "12": ("Pesan buku (masuk antrean)", pesan_buku),
+    "13": ("Layani pemesan", layani_pemesan),
+    "14": ("Lihat antrean pemesanan", lihat_antrean),
 }
-
 
 def tampilkan_menu():
     print("\n=== SISTEM PERPUSTAKAAN MINI ===")
@@ -28,6 +41,7 @@ def tampilkan_menu():
 
 def main():
     while True:
+        bersihkan_layar() 
         tampilkan_menu()
         pilihan = input("Pilih menu: ").strip()
         if pilihan == "0":
@@ -37,7 +51,7 @@ def main():
             print()
             MENU[pilihan][1]()
         else:
-            print("Pilihan tidak valid. Masukkan angka 0 sampai 6.")
+            print(f"Pilihan tidak valid. Masukkan angka 0 sampai {len(MENU)}.")
         input("\nTekan Enter untuk kembali ke menu...")
 
 

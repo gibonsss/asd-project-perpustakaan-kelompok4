@@ -17,14 +17,14 @@ UTS ALGORITMA DAN STRUKTUR DATA
 
 ## Deskripsi Sistem
 
-Sistem Perpustakaan Mini adalah program berbasis terminal (CLI) untuk membantu petugas mengelola koleksi buku: menambah, menampilkan, mencari, memfilter berdasarkan genre, mengubah status peminjaman, dan menghapus buku. Setiap buku disimpan sebagai dictionary dalam list of dictionary di memori (Array of Struct). Data tidak disimpan ke file, sehingga kembali ke data contoh setiap program dijalankan ulang
+Sistem Perpustakaan Mini adalah program berbasis terminal (CLI) untuk membantu petugas mengelola koleksi buku: menambah, menampilkan, mencari, memfilter berdasarkan genre, mengubah status peminjaman, dan menghapus buku. Setiap buku disimpan sebagai dictionary dalam list of dictionary di memori (Array of Struct). Data tidak disimpan ke file, sehingga kembali ke data contoh setiap program dijalankan ulang.
 
 ## Cara Menjalankan
 
 Syarat: Python 3.8 atau lebih baru. Tidak memerlukan library tambahan.
 
 ```bash
-git clone https://github.com/(gibonsss)/asd-project-perpustakaan-kelompok4.git
+git clone https://github.com/gibonsss/asd-project-perpustakaan-kelompok4.git
 cd asd-project-perpustakaan-kelompok4
 python main.py
 ```
@@ -169,5 +169,5 @@ fitur/
 
 ## Alur Kerja Git
 
-Branch `main` berisi versi stabil. Pengembangan dan penginputan dilakukan di branch `develop`, dan setiap fitur dikerjakan di branch fitur masing-masing, lalu digabung lewat
+Branch `main` berisi versi stabil. Pengembangan dilakukan di branch `develop`, dan setiap fitur dikerjakan di branch fitur masing-masing, lalu digabung lewat
 Pull Request yang di-review ketua.
